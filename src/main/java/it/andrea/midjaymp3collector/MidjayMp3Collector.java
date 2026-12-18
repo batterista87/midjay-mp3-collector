@@ -91,29 +91,29 @@ public class MidjayMp3Collector extends Application {
         cleanCheck = new CheckBox("PULISCI DESTINAZIONE (rimuove .mp3 extra)");
         lyricsOnlyCheck = new CheckBox("COPIA SOLO FILE CON LYRICSBEGIN");
         noLyricsOnlyCheck = new CheckBox("COPIA SOLO FILE SENZA LYRICSBEGIN");
-        lyricsOnlyCheck.setOnAction(event -> {
+        lyricsOnlyCheck.setOnAction(_ -> {
             if (lyricsOnlyCheck.isSelected()) {
                 noLyricsOnlyCheck.setSelected(false);
             }
         });
-        noLyricsOnlyCheck.setOnAction(event -> {
+        noLyricsOnlyCheck.setOnAction(_ -> {
             if (noLyricsOnlyCheck.isSelected()) {
                 lyricsOnlyCheck.setSelected(false);
             }
         });
 
         browseSourceButton = new Button("[...]");
-        browseSourceButton.setOnAction(e -> chooseDirectory(sourceField, stage));
+        browseSourceButton.setOnAction(_ -> chooseDirectory(sourceField, stage));
 
         browseTargetButton = new Button("[...]");
-        browseTargetButton.setOnAction(e -> chooseDirectory(targetField, stage));
+        browseTargetButton.setOnAction(_ -> chooseDirectory(targetField, stage));
 
         startButton = new Button("Avvia");
-        startButton.setOnAction(e -> onStart());
+        startButton.setOnAction(_ -> onStart());
 
         cancelButton = new Button("Annulla");
         cancelButton.setDisable(true);
-        cancelButton.setOnAction(e -> {
+        cancelButton.setOnAction(_ -> {
             if (worker != null) worker.cancel();
             statusLabel.setText("Annullamento in corso…");
         });
@@ -151,10 +151,10 @@ public class MidjayMp3Collector extends Application {
         currentFileLabel = new Label("");
         
         printListButton = new Button("STAMPA LISTA");
-        printListButton.setOnAction(e -> onPrintList());
+        printListButton.setOnAction(_ -> onPrintList());
         
         printLyricsButton = new Button("STAMPA SOLO LYRICSBEGIN");
-        printLyricsButton.setOnAction(e -> onPrintLyricsOnly());
+        printLyricsButton.setOnAction(_ -> onPrintLyricsOnly());
 
         HBox buttons = new HBox(12, startButton, cancelButton, printListButton, printLyricsButton);
 
@@ -440,7 +440,7 @@ public class MidjayMp3Collector extends Application {
                         ? scanService.scanMp3WithLyrics(source, this::isCancelled,
                                 file -> Platform.runLater(() -> currentFileLabel.setText(file.toString())))
                         : scanService.scanAllMp3(source, this::isCancelled,
-                                file -> {});
+                                _ -> {});
             }
 
             @Override
